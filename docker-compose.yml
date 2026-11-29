@@ -1,0 +1,65 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: imcs-redis
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-imcs_redis_2026}
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-imcs_redis_2026}
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $${REDIS_PASSWORD} ping | grep PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    container_name: imcs-api
+    env_file: .env
+    environment:
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-imcs_redis_2026}
+      CELERY_TASK_ALWAYS_EAGER: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    restart: always
+
+  worker:
+    build: .
+    container_name: imcs-worker
+    command: celery -A app.tasks.celery_app:celery_app worker -l info --concurrency=2
+    env_file: .env
+    environment:
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-imcs_redis_2026}
+      CELERY_TASK_ALWAYS_EAGER: "false"
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: always
+
+  web:
+    build: ./web
+    container_name: imcs-web
+    ports:
+      - "80:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: always
+
+volumes:
+  redis-data:

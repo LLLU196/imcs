@@ -1,0 +1,97 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  color: #1f2933;
+  background: #f5f7fa;
+}
+
+.page {
+  padding: 20px;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.card-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 150px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #ebeef5;
+}
+
+.stat-card .label {
+  font-size: 13px;
+  color: #8a919f;
+}
+
+.stat-card .value {
+  font-size: 24px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+.muted {
+  color: #8a919f;
+  font-size: 13px;
+}
+
+.chat-box {
+  height: calc(100vh - 220px);
+  overflow-y: auto;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #ebeef5;
+  border-radius: 8px;
+}
+
+.chat-item {
+  display: flex;
+  margin-bottom: 14px;
+}
+
+.chat-item.mine {
+  justify-content: flex-end;
+}
+
+.chat-bubble {
+  max-width: 72%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  font-size: 14px;
+  background: #f2f4f7;
+}
+
+.chat-item.mine .chat-bubble {
+  background: #ecf5ff;
+}
+
+.empty-hint {
+  text-align: center;
+  color: #a8adb8;
+  padding: 32px 0;
+  font-size: 13px;
+}
