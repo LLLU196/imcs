@@ -91,3 +91,14 @@ Nginx 对 `/api/ai/chat` 单独关闭了缓冲，保证流式响应不被攒包�
 - **编排**（`app/agents/orchestrator.py`）：入口节点做意图识别并返回 `Command` 直接跳转分支；分诊与预约分支是带工具的子 Agent，报告解读是独立的四节点工作流（加载 → 检索 → 解读 → 兜底声明）。
 - **异步任务**：报告出具后立即投递解读任务，`CELERY_TASK_ALWAYS_EAGER=true` 时在当前事件循环内后台执行，本地无 Redis 也能跑通。
 
+## 测试资产
+
+测试相关文件集中在 `docs/`，均为**测试资产，非业务代码**：
+
+| 类型 | 路径 |
+| --- | --- |
+| 测试资产总说明 | `docs/TESTING.md` |
+| 接口自动化脚本（JMeter，131 采样器 / 315 断言） | `docs/jmeter/IMCS-接口测试-认证与Agent.jmx` |
+| 接口测试用例（XMind，103 条） | `docs/test-cases/IMCS-接口测试用例-登录与Agent.xmind` |
+| UI 手工测试用例（XMind，173 条 / 17 模块） | `docs/test-cases/IMCS-UI测试用例-手动.xmind` |
+
